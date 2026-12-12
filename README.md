@@ -134,6 +134,7 @@ Then run the **ECR image workflow** to push the first image. The service starts 
 - The app loads in the browser with a valid certificate.
 - Logs appear in the CloudWatch log group `/ecs/ecs-project-genea`.
 
+![Running healthchecks in terminal](docs/Images/ecs-project-healthcheck.png)
 ![ECS service with running tasks](docs/Images/ecs-project-running-service.png)
 
 ## Teardown
