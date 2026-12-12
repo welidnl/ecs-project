@@ -87,6 +87,14 @@ resource "aws_eip" "nat-eip" {
   }
 }
 
+resource "aws_eip" "nat2-eip" {
+  domain = "vpc"
+
+  tags = {
+    Name = "${var.project-name}-nat2-eip"
+  }
+}
+
 resource "aws_nat_gateway" "nat-gw" {
   allocation_id = aws_eip.nat-eip.id
   subnet_id     = aws_subnet.public-subnet1.id
@@ -99,7 +107,7 @@ resource "aws_nat_gateway" "nat-gw" {
 }
 
 resource "aws_nat_gateway" "nat-gw2" {
-  allocation_id = aws_eip.nat-eip.id
+  allocation_id = aws_eip.nat2-eip.id
   subnet_id     = aws_subnet.public-subnet2.id
 
   tags = {

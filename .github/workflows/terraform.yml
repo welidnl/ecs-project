@@ -25,6 +25,7 @@ jobs:
         working-directory: infrastructure
 
     env:
+      TF_VAR_role-arn: ${{vars.ROLE_ARN}}
       TF_VAR_region: ${{vars.REGION}}  
       TF_VAR_domain_name: ${{vars.DOMAIN_NAME }}
       TF_VAR_project-name: ${{vars.PROJECT_NAME}}
@@ -36,7 +37,7 @@ jobs:
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
-          role-to-assume: arn:aws:iam::456203800611:role/ecs-project-github-actions
+          role-to-assume: ${{vars.ROLE_ARN}}
           aws-region: ${{vars.REGION}}
 
     - name: Setup Terraform
@@ -58,5 +59,6 @@ jobs:
       run: terraform plan
 
     - name: Terraform apply
+      if: github.event_name != 'pull_request'
       run: |
         terraform apply -auto-approve
