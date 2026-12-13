@@ -27,7 +27,7 @@ Hosting the [Genea](https://github.com/genea-app/genea-app) app (a static, brows
 
 A request takes this path:
 
-1. Route 53 resolves `tm.<domain>` to the Application Load Balancer through an alias record.
+1. Route 53 resolves `tm.welidnl.com` to the Application Load Balancer through an alias record.
 2. Requests on port 80 get a 301 redirect to HTTPS. On port 443 the ALB terminates TLS using the ACM certificate, which is validated with DNS records in the same hosted zone.
 3. The ALB forwards to the Fargate task on port 8080. The task runs in a private subnet, with no public IP, and only accepts traffic from the ALB's security group.
 4. Outbound calls from the task, such as pulling the image from ECR, go through a NAT gateway.
